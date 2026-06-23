@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A 3D multiplayer hide-and-seek party game where you manually paint yourself to blend into the environment! Play offline vs AI or online via PeerJS." />
+    <title>MECCHA CHAMELEON - 3D Camouflage Hide & Seek Web Game</title>
+  </head>
+  <body>
+    <script>
+      window.addEventListener('error', function(e) {
+        var errDiv = document.createElement('div');
+        errDiv.style.position = 'fixed';
+        errDiv.style.top = '0';
+        errDiv.style.left = '0';
+        errDiv.style.width = '100vw';
+        errDiv.style.height = '100vh';
+        errDiv.style.backgroundColor = 'rgba(15, 10, 30, 0.95)';
+        errDiv.style.color = '#ff0055';
+        errDiv.style.padding = '40px';
+        errDiv.style.zIndex = '99999';
+        errDiv.style.fontFamily = 'monospace';
+        errDiv.style.overflow = 'auto';
+        errDiv.innerHTML = '<h1 style="color: #ff0055; font-size: 24px; margin-bottom: 20px;">WebGL/Javascript Runtime Crash</h1>' +
+                           '<p style="color: #fff; font-size: 16px;">' + e.message + '</p>' +
+                           '<pre style="color: #888; background: #000; padding: 15px; border-radius: 6px; margin-top: 20px; white-space: pre-wrap; font-size: 13px;">' + 
+                           (e.error ? e.error.stack : 'No stack trace available') + '</pre>';
+        document.body.appendChild(errDiv);
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
